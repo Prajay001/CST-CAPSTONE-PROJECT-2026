@@ -531,3 +531,52 @@ body:has(.sn-page) {
     font-size: 0.9rem;
     font-weight: 600;
 }
+
+/* ---------- 11. Table rows become cards on narrow or zoomed screens ---------- */
+@media (max-width: 1000px) {
+    .sn-table thead {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .sn-table,
+    .sn-table tbody,
+    .sn-table tr,
+    .sn-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .sn-table tr {
+        border: 1px solid var(--soft-border);
+        border-radius: var(--radius);
+        margin-bottom: 12px;
+        padding: 8px 12px;
+    }
+
+    .sn-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid #f1f5f9;
+        text-align: right;
+    }
+
+    .sn-table td:last-child {
+        border-bottom: none;
+    }
+
+    .sn-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: var(--muted);
+        text-align: left;
+    }
+
+    .sn-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+}
